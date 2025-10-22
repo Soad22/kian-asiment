@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bantu Agency</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header__content">
+            <div class="header__logo"><img src="image/logo.svg" alt="logo"></div>
+
+            <!-- Navigation Links -->
+            <nav class="header__nav" id="main-nav">
+                <ul class="header__list">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="Contact.html">Contact Us</a></li>
+                </ul>
+                <!-- زر يظهر داخل القائمة المفتوحة على الهاتف -->
+                 <a href="#start" class="btn mobile-btn">Get Started <i class="fa-regular fa-circle-right"></i></a>
+            </nav>
+
+            <!-- زر يظهر على شاشة الكمبيوتر -->
+            <a href="#start" class="btn desktop-btn">Get Started <i class="fa-regular fa-circle-right"></i></a>
+
+            <!-- زر الهمبرغر -->
+            <button class="header__toggle-btn" id="menu-toggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars" id="menu-icon"></i>
+            </button>
+        </div>
+    </header>
+    <main style="margin-top: 30px;">
+<section id="contact" class="contact">
+      <h2 class="contact__title">Contact Us</h2>
+      <form class="contact__form" id="contactForm">
+        <div class="contact__group">
+          <label for="name" class="contact__label">Name</label>
+          <input type="text" id="name" name="name" class="contact__input" >
+        </div>
+        <div class="contact__group">
+          <label for="email" class="contact__label">Email</label>
+          <input type="email" id="email" name="email" class="contact__input" >
+        </div>
+        <div class="contact__group">
+          <label for="message" class="contact__label">Message</label>
+          <textarea id="message" name="message" class="contact__input contact__textarea" ></textarea>
+        </div>
+        <button type="submit" class="contact__button">Send</button>
+      </form>
+    </section>>
+    </main>
+    <footer>
+<div class="footer-bottom">
+    <div class="content-container bottom-flex">
+        <p class="copyright">&copy; 2023 Mangcoding. All rights reserved.</p>
+        <div class="legal-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Cookie Policy</a>
+        </div>
+        <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+    </div>
+</div>
+</footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menu-toggle');
+            const mainNav = document.getElementById('main-nav');
+            const menuIcon = document.getElementById('menu-icon');
+            
+            let isMenuOpen = false;
+
+            function toggleMenu() {
+                isMenuOpen = !isMenuOpen;
+                mainNav.classList.toggle('is-open', isMenuOpen);
+                
+                // تغيير الأيقونة من bars إلى x والعكس
+                if (isMenuOpen) {
+                    menuIcon.classList.remove('fa-bars');
+                    menuIcon.classList.add('fa-times');
+                } else {
+                    menuIcon.classList.remove('fa-times');
+                    menuIcon.classList.add('fa-bars');
+                }
+            }
+
+            if (menuToggle) {
+                menuToggle.addEventListener('click', toggleMenu);
+            }
+            
+            // إغلاق القائمة إذا تم تغيير حجم النافذة لتصبح أكبر من 900 بكسل
+            function handleResize() {
+                const breakpoint = 900; 
+                
+                if (window.innerWidth > breakpoint && isMenuOpen) {
+                    toggleMenu(); 
+                }
+            }
+
+            window.addEventListener('resize', handleResize);
+            
+            // إغلاق القائمة عند النقر على أي رابط (لتسهيل التنقل على الهاتف)
+            mainNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth <= 900 && isMenuOpen) {
+                        toggleMenu();
+                    }
+                });
+            });
+        });
+    </script>
+    <script>
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const message = form.message.value.trim();
+
+    if (!name || !email || !message) {
+      alert("Please fill all fields.");
+      return;
+    }
+    if (!email.includes('@')) {
+      alert("Email is invalid.");
+      return;
+    }
+    alert("Form submitted!");
+  });
+</script>
+       <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,24 @@
+.App {
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  direction: rtl;
+}
+.iconButton, .todoCard, .btnAdd{
+    transition: all 0.2s !important;
+}
+.iconButton:hover {
+    box-shadow: 0 7px 7px rgba(0, 0, 0, 0.4);
+    background: #cecdcd !important;
+}
+
+.todoCard:hover {
+    padding: 20px 0;
+    transition: all 0.2s;
+}
+.btnAdd:hover{
+  background-color: #903838 !important;
+  transition: all 0.2s;
+}
